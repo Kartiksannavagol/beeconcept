@@ -1,0 +1,177 @@
+@media(max-width:1200px){
+
+  .hero-left h1{
+    font-size:80px;
+  }
+
+  .hero-right img{
+    width:500px;
+  }
+
+}
+
+@media(max-width:992px){
+
+  .hero{
+    flex-direction:column;
+    justify-content:center;
+    padding:140px 40px 40px;
+  }
+
+  .hero-left{
+    width:100%;
+  }
+
+  .hero-right{
+    width:100%;
+    justify-content:center;
+    margin-top:40px;
+  }
+
+  .hero-left h1{
+    font-size:70px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .header{
+    padding:0 30px;
+  }
+
+  .nav{
+    gap:30px;
+  }
+
+  .nav a{
+    font-size:14px;
+  }
+
+  .logo img{
+    width:130px;
+  }
+
+  .hero-left p{
+    font-size:24px;
+  }
+
+  .hero-left h1{
+    font-size:52px;
+    letter-spacing:-2px;
+  }
+
+  .hero-right img{
+    width:320px;
+  }
+
+}
+
+/* ABOUT SECTION */
+
+@media(max-width:1200px){
+
+  .about-left h2{
+    font-size:70px;
+  }
+
+  .about-right img{
+    width:500px;
+  }
+
+}
+
+@media(max-width:992px){
+
+  .about-section{
+    flex-direction:column;
+  }
+
+  .about-left{
+    width:100%;
+    padding:100px 40px;
+  }
+
+  .about-right{
+    width:100%;
+    min-height:500px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .section-tag{
+    font-size:22px;
+  }
+
+  .about-left h2{
+    font-size:52px;
+    letter-spacing:-2px;
+  }
+
+  .about-left p{
+    font-size:18px;
+  }
+
+  .about-btn{
+    width:160px;
+    height:60px;
+
+    font-size:18px;
+  }
+
+  .about-right img{
+    width:320px;
+  }
+
+}
+
+/* SERVICES */
+
+@media(max-width:1400px){
+
+  .services-top h2{
+    font-size:70px;
+  }
+
+  .service-card{
+    width:280px;
+  }
+
+}
+
+@media(max-width:1200px){
+
+  .services-cards{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .service-card{
+    margin-top:0 !important;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .services-section{
+    padding:100px 30px;
+  }
+
+  .services-top h2{
+    font-size:50px;
+    letter-spacing:-2px;
+  }
+
+  .services-cards{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .service-card{
+    width:100%;
+  }
+
+}

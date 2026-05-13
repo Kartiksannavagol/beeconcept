@@ -1,51 +1,119 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
-export default function Header() {
-  const [dark, setDark] = useState(false);
-  const location = useLocation();
+const NAV = [
+  { label: 'Home',       path: '/' },
+  { label: 'About Us',   path: '/about' },
+  { label: 'Works',      path: '/#work' },
+  { label: 'Services',   path: '/service' },
+  { label: 'Contact',    path: '/contact' },
+];
 
-  const isHome = location.pathname === '/';
+export default function Header({ isLoading = false }) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [showHeader, setShowHeader] = useState(true);
+
+  const isHome = pathname === '/';
+  const transparent = isHome && !scrolled;
+  const dark = !transparent;
+
+  const textColor     = dark ? 'text-white'       : 'text-[#181717]';
+  const hoverColor    = dark ? 'hover:text-gray-300' : 'hover:text-gray-800';
+  const hamburgerColor = dark ? 'text-white'       : 'text-[#181717]';
 
   useEffect(() => {
-    if (!isHome) {
-      setDark(true);
-      return;
-    }
-
-    setDark(false);
-
-    const handleScroll = () => {
-      const aboutSection = document.querySelector('.about-section');
-      if (!aboutSection) return;
-      const aboutTop = aboutSection.offsetTop;
-      setDark(window.scrollY >= aboutTop - 100);
+    let lastScrollY = window.scrollY;
+    const onScroll = () => {
+      const curr = window.scrollY;
+      setScrolled(curr > 0);
+      setShowHeader(curr < lastScrollY);
+      lastScrollY = curr;
     };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isHome, location.pathname]);
-
-  const logoSrc = isHome
-    ? (dark ? '/assets/images/icons/logo-white.png' : '/assets/images/icons/logo.png')
-    : '/assets/images/icons/logo-white.png';
+  const handleNavClick = (e, path) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    if (path.includes('#')) {
+      const [route, hash] = path.split('#');
+      if (pathname !== route && route) {
+        navigate(route);
+        setTimeout(() => {
+          document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+        }, 400);
+      } else {
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate(path);
+    }
+  };
 
   return (
-    <header className={`header${dark ? ' dark-header' : ''}`}>
-      <div className="header-container">
-        <div className="logo">
-          <Link to="/">
-            <img src={logoSrc} alt="Bee Concept Logo" />
-          </Link>
-        </div>
-        <nav className="nav">
-          <Link to="/" className={dark ? 'white-nav' : ''}>Home</Link>
-          <Link to="/about" className={dark ? 'white-nav' : ''}>About Us</Link>
-          <Link to="/#works" className={dark ? 'white-nav' : ''}>Works</Link>
-          <Link to="/services" className={dark ? 'white-nav' : ''}>Services</Link>
-          <Link to="/contact" className={dark ? 'white-nav' : ''}>Contact</Link>
-        </nav>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
+        ${transparent ? 'bg-transparent' : 'bg-beeblack'}
+        ${showHeader ? 'translate-y-0' : '-translate-y-full'}`}
+    >
+      <div className="flex justify-between items-center px-6 sm:px-8 md:px-16 lg:px-24 py-3">
+        <img
+          className="w-24 sm:w-28 lg:w-32 cursor-pointer"
+          src={dark ? '/assets/logo1-DYUPcg92.png' : '/assets/logo-Bk4tGk3_.png'}
+          alt="BeeConcept logo"
+          onClick={() => navigate('/')}
+        />
+
+        {/* Desktop nav */}
+        <ul className={`hidden md:flex font-Poppins-Regular space-x-8 xl:space-x-20 text-lg xl:text-xl ${textColor}`}>
+          {NAV.map(item => (
+            <li key={item.label}>
+              <a
+                href={item.path}
+                onClick={e => handleNavClick(e, item.path)}
+                className={`${textColor} ${hoverColor} transition-colors duration-200 cursor-pointer`}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Hamburger */}
+        <button
+          className={`${hamburgerColor} md:hidden focus:outline-none`}
+          onClick={() => setMobileOpen(o => !o)}
+        >
+          <svg className="w-6 h-6" fill="none" strokeLinecap="round" strokeLinejoin="round"
+            strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
+            {mobileOpen
+              ? <path d="M6 18L18 6M6 6l12 12" />
+              : <path d="M4 6h16M4 12h16M4 18h16" />}
+          </svg>
+        </button>
       </div>
-    </header>
+
+      {/* Mobile menu */}
+      <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out
+        ${mobileOpen ? 'max-h-screen backdrop-blur-md bg-beeblack/90' : 'max-h-0'}`}>
+        <ul className="flex flex-col py-4">
+          {NAV.map(item => (
+            <li key={item.label}>
+              <a
+                href={item.path}
+                onClick={e => handleNavClick(e, item.path)}
+                className="block px-8 py-3 text-white font-Poppins-Regular text-lg hover:text-beeyellow transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   );
 }

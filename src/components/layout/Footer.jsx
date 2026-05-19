@@ -4,7 +4,16 @@ export default function Footer() {
   const navigate = useNavigate();
 
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const goToPageTop = (path) => {
+  navigate(path);
 
+  setTimeout(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }, 100);
+};
   const hashNav = (e, path) => {
     e.preventDefault();
     const [route, hash] = path.split('#');
@@ -47,7 +56,11 @@ export default function Footer() {
             <button className="bg-yellow-500 text-[10px] md:text-sm xl:text-base text-black font-Poppins-Regular
               px-2 md:py-2 md:px-5 xl:px-8 py-1 xl:py-3 rounded-full hover:bg-yellow-400
               lg:mt-6 md:mt-4 mt-2 transition-all duration-300 ease-in-out transform hover:scale-105">
-              <a href="https://wa.me/6362260862" target="_blank" rel="noopener noreferrer">
+              <a
+  href="https://api.whatsapp.com/send/?phone=6362260862&text&type=phone_number&app_absent=0"
+  target="_blank"
+  rel="noopener noreferrer"
+>
                 Chat with Us
               </a>
             </button>
@@ -58,12 +71,127 @@ export default function Footer() {
             <ul className="font-Poppins-Regular text-sm sm:text-base md:text-lg lg:text-xl text-[#595959]">
               <li className="font-Poppins-SemiBold text-beeyellow">Learn</li>
               <br />
-              <li><Link to="/about" className="hover:text-beetxt duration-200">About Us</Link></li>
-              <li><a href="/#culture" onClick={e => hashNav(e, '/#culture')} className="hover:text-beetxt duration-200">Our Culture</a></li>
+              <li>
+  <button
+    onClick={() => goToPageTop('/about')}
+    className="hover:text-beetxt duration-200"
+  >
+    About Us
+  </button>
+</li>
+              <li>
+  <button
+    onClick={() => {
+
+      // If already on Home page
+      if (window.location.pathname === '/') {
+
+        const cultureSection = document.getElementById('culture');
+
+        if (cultureSection) {
+          cultureSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+
+      } else {
+
+        // From other pages
+        navigate('/#culture');
+
+      }
+    }}
+    className="hover:text-beetxt duration-200"
+  >
+    Our Culture
+  </button>
+</li>
               <li><Link to="/team" className="hover:text-beetxt duration-200">Our Team</Link></li>
-              <li><a href="/#values" onClick={e => hashNav(e, '/#values')} className="hover:text-beetxt duration-200">Company Values</a></li>
-              <li><Link to="/contact#faqs" className="hover:text-beetxt duration-200">FAQ's</Link></li>
-              <li><a href="/#testimonials" onClick={e => hashNav(e, '/#testimonials')} className="hover:text-beetxt duration-200">Testimonials</a></li>
+              <li>
+  <button
+    onClick={() => {
+
+      // If already on Home page
+      if (window.location.pathname === '/') {
+
+        const valuesSection = document.getElementById('values');
+
+        if (valuesSection) {
+          valuesSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+
+      } else {
+
+        // From other pages
+        navigate('/#values');
+
+      }
+    }}
+    className="hover:text-beetxt duration-200"
+  >
+    Company Values
+  </button>
+</li>
+              <li>
+  <button
+    onClick={() => {
+
+      // If already on Contact page
+      if (window.location.pathname === '/contact') {
+
+        const faqSection = document.getElementById('faqs');
+
+        if (faqSection) {
+          faqSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+
+      } else {
+
+        // From other pages
+        navigate('/contact#faqs');
+
+      }
+    }}
+    className="hover:text-beetxt duration-200"
+  >
+    FAQ's
+  </button>
+</li>
+              <li>
+  <button
+    onClick={() => {
+
+      // If already on Home page
+      if (window.location.pathname === '/') {
+
+        const testimonials = document.getElementById('testimonials');
+
+        if (testimonials) {
+          testimonials.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+
+      } else {
+
+        // From other pages
+        navigate('/#testimonials');
+
+      }
+    }}
+    className="hover:text-beetxt duration-200"
+  >
+    Testimonials
+  </button>
+</li>
             </ul>
           </div>
 
@@ -73,9 +201,66 @@ export default function Footer() {
               <li className="font-Poppins-SemiBold text-beeyellow">Explore</li>
               <br />
               <li><a href="/" className="hover:text-beetxt duration-200">Home</a></li>
-              <li><a href="/#work" onClick={e => hashNav(e, '/#work')} className="hover:text-beetxt duration-200">Works</a></li>
-              <li><a href="/#clients" onClick={e => hashNav(e, '/#clients')} className="hover:text-beetxt duration-200">Clients</a></li>
-              <li><Link to="/service" className="hover:text-beetxt duration-200">Services</Link></li>
+              <li>
+  <a
+    href="/#work"
+    onClick={(e) => {
+      e.preventDefault();
+
+      if (window.location.pathname !== '/') {
+        navigate('/#work');
+      } else {
+        const workSection = document.getElementById('work');
+
+        if (workSection) {
+          workSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+      }
+    }}
+    className="hover:text-beetxt duration-200"
+  >
+    Works
+  </a>
+</li>
+              <li>
+  <button
+    onClick={() => {
+
+      // If already on home page
+      if (window.location.pathname === '/') {
+
+        const clients = document.getElementById('clients');
+
+        if (clients) {
+          clients.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+
+      } else {
+
+        // From other pages
+        navigate('/#clients');
+
+      }
+    }}
+    className="hover:text-beetxt duration-200"
+  >
+    Clients
+  </button>
+</li>
+              <li>
+  <button
+    onClick={() => goToPageTop('/service')}
+    className="hover:text-beetxt duration-200"
+  >
+    Services
+  </button>
+</li>
             </ul>
           </div>
 
@@ -101,6 +286,16 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+      </div>
+
+      {/* Crafting since 2023 */}
+      <div className="bg-beebg w-full overflow-hidden py-4 md:py-8">
+        <h2
+          className="font-Poppins-SemiBold text-[#2a2a2a] select-none whitespace-nowrap leading-none tracking-tight text-center"
+          style={{ fontSize: 'clamp(2rem, 9.5vw, 10rem)' }}
+        >
+          Crafting since 2023
+        </h2>
       </div>
 
       {/* Bottom bar */}

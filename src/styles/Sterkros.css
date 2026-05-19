@@ -1,0 +1,1098 @@
+/* ================================================================
+   Sterkros.css
+   All styles for the Sterkros page component.
+   Colour tokens match the BeeConcept design system:
+     --bee-bg   : dark background  (#0d0d0d)
+     --bee-txt  : primary text     (#f0f0f0)
+   ================================================================ */
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bee-bg: #0d0d0d;
+  --bee-txt: #f0f0f0;
+  --bee-red: #c0392b;
+  --font-regular: "Poppins", sans-serif;
+}
+
+/* ── RESET / BASE ─────────────────────────────────────────────── */
+.sterkros-page {
+  background-color: var(--bee-bg);
+  color: var(--bee-txt);
+  font-family: var(--font-regular);
+  overflow-x: hidden;
+}
+
+/* ── NAVBAR PLACEHOLDER ────────────────────────────────────────── */
+.sterkros-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  height: 80px;
+  background-color: var(--bee-bg);
+}
+
+/* ── SHARED UTILITIES ──────────────────────────────────────────── */
+.sterkros-section-label {
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  margin-bottom: 0;
+}
+
+.sterkros-body-text {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--bee-txt);
+}
+
+.sterkros-body-text--spaced {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.sterkros-divider {
+  border: none;
+  border-top: 1px solid rgba(240, 240, 240, 0.25);
+  margin: 0;
+}
+
+/* ── SECTION 1: HERO ───────────────────────────────────────────── */
+.sterkros-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 80px; /* clears fixed navbar */
+}
+
+@media (min-width: 768px) {
+  .sterkros-hero {
+    flex-direction: row;
+  }
+}
+
+.sterkros-hero__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sterkros-hero__media {
+    width: 51%;
+    aspect-ratio: unset;
+    margin-bottom: 0;
+  }
+}
+
+.sterkros-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sterkros-hero__content {
+  width: 100%;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--bee-txt);
+}
+
+@media (min-width: 768px) {
+  .sterkros-hero__content {
+    width: 49%;
+    padding: 0 3rem 0 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-hero__content {
+    padding: 0 4rem 0 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sterkros-hero__content {
+    padding: 0 2rem 0 6rem;
+  }
+}
+
+.sterkros-hero__title {
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  margin: 0 0 0.5rem;
+}
+
+.sterkros-hero__desc {
+  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+  font-weight: 400;
+  padding-top: 0.5rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.sterkros-hero__scope {
+  margin-top: 1rem;
+}
+
+.sterkros-hero__scope-title {
+  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.sterkros-hero__scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+/* ── SECTION 2: BRAND IDENTITY ─────────────────────────────────── */
+.sterkros-brand-identity {
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-brand-identity {
+    padding: 2rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-brand-identity {
+    padding: 3rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-brand-identity {
+    padding: 4rem 6rem;
+  }
+}
+
+.sterkros-process-title {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  padding: 1.5rem 0;
+  color: var(--bee-txt);
+  margin: 0;
+}
+
+/* Identity grid: Guide Lines | Logo Type | Sign */
+.sterkros-identity-grid {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  padding: 2.5rem 0;
+}
+
+.sterkros-identity-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: clamp(13rem, 24vw, 24rem);
+}
+
+.sterkros-identity-item__title {
+  font-size: clamp(1rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  margin: 0;
+  color: var(--bee-txt);
+}
+
+.sterkros-identity-item__img-wrap img {
+  width: clamp(7rem, 12vw, 16rem);
+  display: block;
+  margin: 0 auto;
+}
+
+/* ── SECTION 3: FULL-WIDTH MUTABLE VIDEO ───────────────────────── */
+.sterkros-fullvideo-wrap {
+  width: 100%;
+  position: relative;
+  padding: 1rem 0;
+}
+
+@media (min-width: 1024px) {
+  .sterkros-fullvideo-wrap {
+    min-height: 110vh;
+    padding: 4rem 0;
+  }
+}
+
+.sterkros-fullvideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #fff;
+  display: block;
+}
+
+.sterkros-mute-btn {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+@media (min-width: 768px) {
+  .sterkros-mute-btn {
+    bottom: 2rem;
+    right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sterkros-mute-btn {
+    bottom: 2.5rem;
+    right: 2.5rem;
+  }
+}
+
+.sterkros-mute-icon {
+  width: clamp(1.25rem, 2.5vw, 2.5rem);
+  height: clamp(1.25rem, 2.5vw, 2.5rem);
+  display: block;
+}
+
+/* ── SECTION 4: SPLIT MEDIA ─────────────────────────────────────── */
+.sterkros-split-media {
+  display: flex;
+  padding: 1rem 0;
+}
+
+@media (min-width: 768px) {
+  .sterkros-split-media {
+    padding: 1.5rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-split-media {
+    padding: 2.5rem 0;
+  }
+}
+
+.sterkros-split-media__half {
+  width: 50%;
+  overflow: hidden;
+}
+
+.sterkros-split-media__video,
+.sterkros-split-media__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ── SECTION 5: QUOTE ───────────────────────────────────────────── */
+.sterkros-quote-section {
+  padding: 1rem 1.5rem 3rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-quote-section {
+    padding: 1.5rem 2rem 4rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-quote-section {
+    padding: 2rem 4rem 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-quote-section {
+    padding: 3.5rem 6rem 8rem;
+  }
+}
+
+.sterkros-quote-text {
+  font-size: clamp(1.75rem, 5vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--bee-txt);
+  display: inline;
+  position: relative;
+}
+
+.sterkros-quote-icon {
+  display: inline-block;
+}
+
+.sterkros-quote-icon--open {
+  width: clamp(2rem, 3.5vw, 6rem);
+  vertical-align: top;
+  margin-right: 0.25rem;
+}
+
+.sterkros-quote-year {
+  position: relative;
+  display: inline-block;
+}
+
+.sterkros-quote-icon--close {
+  position: absolute;
+  width: clamp(2rem, 3.5vw, 5rem);
+  top: -0.5rem;
+  left: 100%;
+  padding-top: clamp(3rem, 8.5vw, 6.5rem);
+  margin-left: -0.5rem;
+}
+
+/* ── SECTION 6: TWO IMAGES (40 / 60) ───────────────────────────── */
+.sterkros-img-row {
+  display: flex;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-img-row {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-img-row {
+    padding: 0 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-img-row {
+    padding: 0 6rem;
+  }
+}
+
+.sterkros-img-row__col {
+  overflow: hidden;
+}
+
+.sterkros-img-row__col--40 {
+  width: 40%;
+  padding-right: 1rem;
+}
+
+.sterkros-img-row__col--60 {
+  width: 60%;
+  padding-left: 1rem;
+}
+
+.sterkros-img-row__img {
+  width: 100%;
+  height: clamp(30vh, 40vw, 80vh);
+  object-fit: cover;
+  display: block;
+}
+
+/* ── SECTION 7: IMAGE + VIDEO (45 / 60) ────────────────────────── */
+.sterkros-img-video-row {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sterkros-img-video-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 2.5rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-img-video-row {
+    padding: 2.5rem 6rem;
+  }
+}
+
+.sterkros-img-video-row__col {
+  overflow: hidden;
+  padding-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .sterkros-img-video-row__col {
+    padding-bottom: 0;
+  }
+}
+
+.sterkros-img-video-row__col--45 {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .sterkros-img-video-row__col--45 {
+    width: 45%;
+    padding-right: 1rem;
+  }
+}
+
+.sterkros-img-video-row__col--60 {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .sterkros-img-video-row__col--60 {
+    width: 60%;
+    padding-left: 1rem;
+  }
+}
+
+.sterkros-img-video-row__media {
+  width: 100%;
+  height: clamp(20vh, 30vw, 500px);
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .sterkros-img-video-row__media {
+    height: 500px;
+  }
+}
+
+/* ── SECTION 8: TYPEFACE ────────────────────────────────────────── */
+.sterkros-typeface {
+  padding: 1.25rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-typeface {
+    padding: 2rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-typeface {
+    padding: 2.5rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-typeface {
+    padding: 3.5rem 6rem;
+  }
+}
+
+.sterkros-typeface__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.sterkros-typeface__name {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  margin: 0;
+}
+
+.sterkros-typeface__logo {
+  width: 6rem;
+  margin-bottom: 2.5rem;
+}
+
+.sterkros-typeface__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .sterkros-typeface__body {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.sterkros-typeface__desc {
+  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--bee-txt);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .sterkros-typeface__desc {
+    width: 55%;
+  }
+}
+
+.sterkros-typeface__sample {
+  height: clamp(6vh, 7vw, 9vh);
+  display: block;
+}
+
+/* ── SECTION 9: COLOR ───────────────────────────────────────────── */
+.sterkros-color-section {
+  overflow: hidden;
+}
+
+.sterkros-color-section__title {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  padding: 1rem 1.5rem;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .sterkros-color-section__title {
+    padding: 1.5rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-color-section__title {
+    padding: 2rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-color-section__title {
+    padding: 2rem 6rem;
+  }
+}
+
+.sterkros-color-section__img {
+  width: 100%;
+  display: block;
+}
+
+/* ── SECTION 10: TWO COLUMNS (50/50) ────────────────────────────── */
+.sterkros-two-col {
+  display: flex;
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-two-col {
+    padding: 1.5rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-two-col {
+    padding: 2rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-two-col {
+    padding: 3.5rem 6rem;
+  }
+}
+
+.sterkros-two-col__col {
+  width: 50%;
+  overflow: hidden;
+}
+
+.sterkros-two-col__col:first-child {
+  padding-right: 1rem;
+}
+
+.sterkros-two-col__col:last-child {
+  padding-left: 1rem;
+}
+
+.sterkros-two-col__img {
+  width: 100%;
+  height: clamp(30vh, 40vw, 80vh);
+  object-fit: cover;
+  display: block;
+}
+
+/* ── SECTION 11: PROPS AND PACKAGING HEADER ─────────────────────── */
+.sterkros-packaging {
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-packaging {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-packaging {
+    padding: 0 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-packaging {
+    padding: 0 6rem;
+  }
+}
+
+.sterkros-packaging__headline {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--bee-txt);
+  padding: 0.5rem 0;
+  margin: 0;
+}
+
+/* ── SECTION 12: PROPS COMPARISON SLIDER ────────────────────────── */
+
+/* Nudge keyframe */
+@keyframes ps-nudge {
+  0%,  100% { transform: translate(-50%, -50%) translateX(0); }
+  25%       { transform: translate(-50%, -50%) translateX(-10px); }
+  75%       { transform: translate(-50%, -50%) translateX(10px); }
+}
+
+/* Outer container — 16:9, max one screen tall */
+.ps-container {
+  position: relative;
+  width: 100%;
+  height: 56.25vw;
+  max-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  will-change: transform;
+  cursor: ew-resize;
+}
+
+/* Both images fill the container absolutely */
+.ps-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Right image clipped — JS updates inline style */
+.ps-img--right {
+  clip-path: inset(0 0 0 50%);
+}
+
+/* Divider — thin vertical line spanning full height */
+.ps-divider {
+  position: absolute;
+  top: 0;
+  left: 50%;               /* JS updates inline style */
+  height: 100%;
+  width: 0;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  z-index: 10;
+}
+
+/* The visible vertical line */
+.ps-divider__line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+/* Circular red badge handle — sits at vertical center of the line */
+.ps-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(3rem, 5.5vw, 6rem);
+  height: clamp(3rem, 5.5vw, 6rem);
+  cursor: ew-resize;
+}
+
+/* Nudge animation applied to the handle */
+.ps-handle.ps-arrow--nudge {
+  animation: ps-nudge 2s infinite;
+}
+
+/* "Props" / "Package" corner labels */
+.ps-label {
+  position: absolute;
+  bottom: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-family: var(--font-regular);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ps-label--left  { left: 1.25rem; }
+.ps-label--right { right: 1.25rem; }
+
+@media (min-width: 768px) {
+  .ps-label--left  { left: 4rem; }
+  .ps-label--right { right: 4rem; }
+}
+
+/* ── SECTION 13: FULL-WIDTH VIDEO (plain) ───────────────────────── */
+.sterkros-fullvideo-plain {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sterkros-fullvideo-plain__video {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ── SECTION 14: PACKAGING PARAGRAPH ───────────────────────────── */
+.sterkros-packaging-text {
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-packaging-text {
+    padding: 2rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-packaging-text {
+    padding: 2rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-packaging-text {
+    padding: 3.5rem 6rem;
+  }
+}
+
+/* ── SECTION 16: 3D MODEL VIEWER ─────────────────────────────────── */
+.sterkros-model-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 1rem 1.5rem;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(0, 0, 0, 0.1) 110%,
+    transparent 100%
+  );
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .sterkros-model-section {
+    padding: 2rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-model-section {
+    padding: 2rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-model-section {
+    padding: 2rem 6rem;
+  }
+}
+
+.sterkros-model-viewer {
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+/* ── SECTION 17: FULL-WIDTH IMAGE ───────────────────────────────── */
+.sterkros-fullimg {
+  padding: 1rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .sterkros-fullimg {
+    padding: 2rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .sterkros-fullimg {
+    padding: 2rem 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-fullimg {
+    padding: 3.5rem 6rem;
+  }
+}
+
+.sterkros-fullimg__img {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 1280px) {
+  .sterkros-fullimg__img {
+    height: 100vh;
+  }
+}
+
+/* ── SECTION 18: THANKS ─────────────────────────────────────────── */
+.sterkros-thanks {
+  text-align: center;
+  background-color: var(--bee-bg);
+  padding: 1rem 0;
+}
+
+@media (min-width: 768px) {
+  .sterkros-thanks {
+    padding: 2rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sterkros-thanks {
+    padding: 2.5rem 0;
+  }
+}
+
+.sterkros-thanks__title {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--bee-txt);
+  margin: 0;
+}
+
+.sterkros-thanks__subtitle {
+  font-size: clamp(1.25rem, 3vw, 2.5rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  margin: 0;
+}
+
+/* ── SECTION 19: MORE GOOD STUFF ────────────────────────────────── */
+.mgf-section {
+  background-color: var(--bee-bg);
+  padding: 1rem 1.5rem 3rem;
+}
+
+@media (min-width: 768px) { .mgf-section { padding: 2rem 6rem 4rem; } }
+
+.mgf-section__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Header row */
+.mgf-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) { .mgf-header { margin-bottom: 3rem; } }
+
+.mgf-header__label {
+  font-size: clamp(1rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  padding: 1.5rem 0 0.5rem;
+  font-family: var(--font-regular);
+}
+
+.mgf-header__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.mgf-header__title {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  line-height: 1.2;
+  margin: 0;
+  font-family: var(--font-regular);
+}
+
+/* "Browse our work" pill button */
+.mgf-browse-btn {
+  display: inline-block;
+  background-color: #eab308;
+  color: #000;
+  font-size: clamp(0.625rem, 1.2vw, 1rem);
+  font-weight: 400;
+  font-family: var(--font-regular);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-top: 0.5rem;
+  transition: background-color 0.3s, transform 0.3s;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+@media (min-width: 768px) {
+  .mgf-browse-btn {
+    padding: 0.5rem 1.25rem;
+    margin-top: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mgf-browse-btn {
+    padding: 0.75rem 2rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.mgf-browse-btn:hover {
+  background-color: #facc15;
+  transform: scale(1.05);
+}
+
+/* Two-column project grid */
+.mgf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Project card */
+.mgf-card {
+  position: relative;
+  width: 100%;
+}
+
+.mgf-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mgf-card__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark overlay bar at bottom of card */
+.mgf-card__overlay {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.7s;
+}
+
+.mgf-card__overlay:hover {
+  background-color: rgba(100, 100, 100, 0.4);
+}
+
+@media (min-width: 640px) {
+  .mgf-card__overlay {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.mgf-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.mgf-card__tag {
+  font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-regular);
+}
+
+.mgf-card__arrow-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mgf-card__arrow-icon {
+  width: clamp(1.25rem, 2.5vw, 2rem);
+  height: clamp(1.25rem, 2.5vw, 2rem);
+  display: block;
+  transition: filter 0.3s;
+}
+
+.mgf-card__arrow-btn:hover .mgf-card__arrow-icon {
+  filter: brightness(1.1) sepia(1) saturate(2) hue-rotate(60deg);
+}
+
+/* Year • Title below card */
+.mgf-card__meta {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: rgba(240, 240, 240, 0.8);
+  font-family: var(--font-regular);
+}
+
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+.sterkros-footer {
+  background-color: var(--bee-bg);
+}
+.sterkros-footer__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

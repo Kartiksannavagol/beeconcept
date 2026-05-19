@@ -1,0 +1,230 @@
+/* ================================================================
+   kalpa.css — page-specific styles for the Kalpa project page
+   Shared utility classes (bg-beebg, font-Poppins-*, etc.) come
+   from Tailwind. This file covers components that need custom CSS.
+   ================================================================ */
+
+/* ── PROPS SLIDER ────────────────────────────────────────────────── */
+.ps-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  cursor: col-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ps-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  object-fit: cover;
+}
+
+.ps-img--left {
+  position: relative;
+  z-index: 1;
+}
+
+.ps-img--right {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Divider — full-height line + centred handle badge */
+.ps-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.ps-divider__line {
+  width: 2px;
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.ps-handle {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 768px) {
+  .ps-handle {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+/* Nudge animation draws attention on first visible mount */
+@keyframes ps-nudge {
+  0%   { transform: translateY(-50%) translateX(0); }
+  20%  { transform: translateY(-50%) translateX(-18px); }
+  40%  { transform: translateY(-50%) translateX(18px); }
+  60%  { transform: translateY(-50%) translateX(-10px); }
+  80%  { transform: translateY(-50%) translateX(10px); }
+  100% { transform: translateY(-50%) translateX(0); }
+}
+
+.ps-arrow--nudge {
+  animation: ps-nudge 1.8s ease-in-out;
+}
+
+/* Props / Package floating labels */
+.ps-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  z-index: 5;
+  font-family: inherit;
+}
+
+.ps-label--left  { left:  1.5rem; }
+.ps-label--right { right: 1.5rem; }
+
+/* ── MORE GOOD STUFF SECTION ─────────────────────────────────────── */
+.mgf-section {
+  background-color: var(--bee-bg, #0e0e0e);
+  padding: 1rem 1.5rem 3rem;
+}
+
+@media (min-width: 768px) { .mgf-section { padding: 2rem 6rem 4rem; } }
+
+.mgf-section__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mgf-header { margin-bottom: 2rem; }
+@media (min-width: 640px) { .mgf-header { margin-bottom: 3rem; } }
+
+.mgf-header__label {
+  font-size: clamp(1rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: #e5e5e5;
+  padding: 1.5rem 0 0.5rem;
+}
+
+.mgf-header__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.mgf-header__title {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 500;
+  color: #e5e5e5;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* "Browse our work" pill */
+.mgf-browse-btn {
+  display: inline-block;
+  background-color: #eab308;
+  color: #000;
+  font-size: clamp(0.625rem, 1.2vw, 1rem);
+  font-weight: 400;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-top: 0.5rem;
+  transition: background-color 0.3s, transform 0.3s;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+@media (min-width: 768px)  { .mgf-browse-btn { padding: 0.5rem 1.25rem;  margin-top: 1rem; } }
+@media (min-width: 1024px) { .mgf-browse-btn { padding: 0.75rem 2rem;    margin-top: 1.5rem; } }
+.mgf-browse-btn:hover { background-color: #facc15; transform: scale(1.05); }
+
+/* Two-column grid */
+.mgf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 640px) { .mgf-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+
+/* Project card */
+.mgf-card { position: relative; width: 100%; }
+
+.mgf-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mgf-card__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark overlay bar at bottom of card */
+.mgf-card__overlay {
+  position: absolute;
+  bottom: 0.5rem; left: 0.5rem; right: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.7s;
+}
+.mgf-card__overlay:hover { background-color: rgba(100, 100, 100, 0.4); }
+
+@media (min-width: 640px) {
+  .mgf-card__overlay { bottom: 1rem; left: 1rem; right: 1rem; padding: 0.5rem 1rem; }
+}
+
+.mgf-card__tags  { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.mgf-card__tag   { font-size: clamp(0.7rem, 1.2vw, 0.875rem); color: rgba(255,255,255,0.9); }
+
+.mgf-card__arrow-btn { background: transparent; border: none; cursor: pointer; padding: 0; flex-shrink: 0; }
+.mgf-card__arrow-icon {
+  width: clamp(1.25rem, 2.5vw, 2rem);
+  height: clamp(1.25rem, 2.5vw, 2rem);
+  display: block;
+  transition: filter 0.3s;
+}
+.mgf-card__arrow-btn:hover .mgf-card__arrow-icon {
+  filter: brightness(1.1) sepia(1) saturate(2) hue-rotate(60deg);
+}
+
+.mgf-card__meta {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: rgba(240, 240, 240, 0.8);
+}

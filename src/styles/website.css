@@ -1,0 +1,433 @@
+/* ================================================================
+   website.css
+   All styles for the Website Design page component.
+   Colour tokens match the BeeConcept design system:
+     --bee-bg   : dark background  (#0d0d0d)
+     --bee-txt  : primary text     (#f0f0f0)
+   ================================================================ */
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bee-bg: #0d0d0d;
+  --bee-txt: #f0f0f0;
+  --font-regular: "Poppins", sans-serif;
+}
+
+/* ── BASE ──────────────────────────────────────────────────────── */
+.web-page {
+  background-color: var(--bee-bg);
+  color: var(--bee-txt);
+  font-family: var(--font-regular);
+  overflow-x: hidden;
+}
+
+/* ================================================================
+   SECTION 1: HERO — desktop browser video left / text right
+   ================================================================ */
+.web-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 80px;
+}
+
+@media (min-width: 768px) {
+  .web-hero {
+    flex-direction: row;
+    min-height: 55vh;
+  }
+}
+
+/* Left: video half */
+.web-hero__media {
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #111;
+}
+
+@media (min-width: 768px) {
+  .web-hero__media {
+    width: 55%;
+  }
+}
+
+.web-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right: text half */
+.web-hero__content {
+  width: 100%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bee-bg);
+}
+
+@media (min-width: 768px) {
+  .web-hero__content {
+    width: 45%;
+    padding: 3rem 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .web-hero__content {
+    padding: 3rem 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .web-hero__content {
+    padding: 3rem 5rem;
+  }
+}
+
+.web-hero__title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+  color: var(--bee-txt);
+}
+
+.web-hero__desc {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--bee-txt);
+  margin: 0 0 1.25rem;
+}
+
+.web-hero__scope {
+  margin-top: 0.25rem;
+}
+
+.web-hero__scope-title {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 700;
+  color: var(--bee-txt);
+  margin: 0 0 0.35rem;
+}
+
+.web-hero__scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--bee-txt);
+}
+
+/* ================================================================
+   SECTIONS 2 & 4: DEVICE VIDEO SECTIONS
+   Full-width video (tablet mockup, 3D perspective).
+   Dark bg shows as padding frame around the video.
+   ================================================================ */
+.web-device-section {
+  background-color: var(--bee-bg);
+  width: 100%;
+  padding-top: 2cm;
+  margin: 0;
+  overflow: hidden;
+}
+
+.web-device-video {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  object-fit: cover;
+}
+
+/* ================================================================
+   SECTION 3: PROJECT PREVIEW + CHALLENGES TEXT
+   Plain padded text on dark background.
+   ================================================================ */
+.web-text-section {
+  padding: 3rem 1.5rem;
+  background-color: var(--bee-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .web-text-section {
+    padding: 3.5rem 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .web-text-section {
+    padding: 4rem 5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .web-text-section {
+    padding: 5rem 8rem;
+    gap: 3.5rem;
+  }
+}
+
+.web-text-block__title {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--bee-txt);
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+}
+
+.web-text-block__body {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--bee-txt);
+  margin: 0;
+  max-width: 900px;
+}
+
+/* ================================================================
+   SECTIONS 5–7: OVERLAPPING MOCKUP IMAGES
+   Two images placed in a container:
+     - Back image is offset to the right and slightly behind
+     - Front image sits on top-left, partially covering the back one
+   Recreates the layered browser-window stack effect.
+   ================================================================ */
+.web-overlap-section {
+  background-color: var(--bee-bg);
+  padding: 1rem;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .web-overlap-section {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .web-overlap-section {
+    padding: 2rem 3rem;
+  }
+}
+
+/* Relative container that sets the stacking context */
+.web-overlap {
+  position: relative;
+  width: 100%;
+  /* Height driven by front image aspect; back image is positioned absolutely */
+  padding-bottom: 5%;
+}
+
+/* Front image — left-aligned, sits on top (z-index: 2) */
+.web-overlap__img--front {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  display: block;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Back image — absolutely positioned, shifted right, slightly lower */
+.web-overlap__img--back {
+  position: absolute;
+  z-index: 1;
+  width: 58%;
+  top: 5%;
+  right: 0;
+  display: block;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* On smaller screens, stack them instead of overlapping */
+@media (max-width: 639px) {
+  .web-overlap {
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .web-overlap__img--front,
+  .web-overlap__img--back {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+  }
+}
+
+/* ================================================================
+   MORE GOOD STUFF SECTION
+   ================================================================ */
+.mgf-section {
+  background-color: var(--bee-bg);
+  padding: 1rem 1.5rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .mgf-section {
+    padding: 2rem 6rem 4rem;
+  }
+}
+
+.mgf-section__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mgf-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-header {
+    margin-bottom: 3rem;
+  }
+}
+
+.mgf-header__label {
+  font-size: clamp(1rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  padding: 1.5rem 0 0.5rem;
+  font-family: var(--font-regular);
+}
+
+.mgf-header__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.mgf-header__title {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mgf-browse-btn {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 400;
+  color: #0d0d0d;
+  background-color: #f5c518;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  align-self: center;
+  transition: opacity 0.2s;
+}
+
+.mgf-browse-btn:hover {
+  opacity: 0.85;
+}
+
+.mgf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mgf-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.mgf-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+
+.mgf-card__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.mgf-card__overlay {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.7s;
+}
+
+.mgf-card__overlay:hover {
+  background-color: rgba(100, 100, 100, 0.4);
+}
+
+@media (min-width: 640px) {
+  .mgf-card__overlay {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.mgf-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.mgf-card__tag {
+  font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-regular);
+}
+
+.mgf-card__arrow-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mgf-card__arrow-icon {
+  width: clamp(1.25rem, 2.5vw, 2rem);
+  height: clamp(1.25rem, 2.5vw, 2rem);
+  display: block;
+  transition: filter 0.3s;
+}
+
+.mgf-card__arrow-btn:hover .mgf-card__arrow-icon {
+  filter: brightness(1.1) sepia(1) saturate(2) hue-rotate(60deg);
+}
+
+.mgf-card__meta {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: rgba(240, 240, 240, 0.8);
+  font-family: var(--font-regular);
+}

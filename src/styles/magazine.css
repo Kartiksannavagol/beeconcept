@@ -1,0 +1,479 @@
+/* ================================================================
+   magazine.css — BeeConcept Magazine page styles
+   ================================================================ */
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bee-bg:  #0d0d0d;
+  --bee-txt: #f0f0f0;
+  --font-regular: "Poppins", sans-serif;
+}
+
+/* ── ROOT WRAPPER ───────────────────────────────────────────── */
+.mag-root {
+  background-color: var(--bee-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── BASE PAGE ──────────────────────────────────────────────── */
+.mag-page {
+  background-color: var(--bee-bg);
+  color: var(--bee-txt);
+  font-family: var(--font-regular);
+  /* clip instead of hidden — hidden breaks position:sticky on descendants */
+  overflow-x: clip;
+  flex-grow: 1;
+}
+
+/* ================================================================
+   SECTION 1: HERO — video left / text right
+   ================================================================ */
+.mag-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 80px;
+  min-height: 80vh;
+}
+
+@media (min-width: 768px) {
+  .mag-hero {
+    flex-direction: row;
+  }
+}
+
+/* Left: video panel */
+.mag-hero__media {
+  width: 100%;
+  min-height: 40vh;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .mag-hero__media {
+    width: 55%;
+    min-height: unset;
+  }
+}
+
+/* Video fills the left panel */
+.mag-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Right: text half */
+.mag-hero__content {
+  width: 100%;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bee-bg);
+}
+
+@media (min-width: 768px) {
+  .mag-hero__content {
+    width: 45%;
+    padding: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mag-hero__content {
+    padding: 3rem 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .mag-hero__content {
+    padding: 3rem 5rem;
+  }
+}
+
+.mag-hero__title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+  color: var(--bee-txt);
+}
+
+.mag-hero__desc {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--bee-txt);
+  margin: 0 0 1.25rem;
+}
+
+.mag-hero__scope {
+  margin-top: 0.25rem;
+}
+
+.mag-hero__scope-title {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 700;
+  color: var(--bee-txt);
+  margin: 0 0 0.35rem;
+}
+
+.mag-hero__scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--bee-txt);
+}
+
+/* ================================================================
+   SECTION 2: REGULAR FULL-WIDTH MOCKUP (natural height)
+   Used for the fan-of-books spread. No fixed height — image natural.
+   ================================================================ */
+.mag-fullmockup {
+  position: relative;
+  width: 100%;
+  background-color: var(--bee-bg);
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px)  { .mag-fullmockup { padding: 1rem; } }
+@media (min-width: 1024px) { .mag-fullmockup { padding: 1.25rem; } }
+
+.mag-fullmockup__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ================================================================
+   SCROLL GALLERY — sticky frame, images swap one-by-one on scroll.
+
+   Structure:
+     .mag-scrollgallery          outer wrapper — height = N×100vh (set inline)
+       .mag-scrollgallery__sticky  position:sticky top:0 height:100vh
+         .mag-scrollgallery__slide  each image layer, opacity:0 by default
+           .is-active               opacity:1, transitions in
+         .mag-scroll-indicator      stays visible throughout
+   ================================================================ */
+
+/* Outer wrapper — height is set inline via JS (images.length × 100vh) */
+.mag-scrollgallery {
+  position: relative;
+  width: 100%;
+}
+
+/* Sticky viewport — stays pinned at top while outer scrolls */
+.mag-scrollgallery__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--bee-bg);
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Each image slide — stacked absolutely, hidden by default */
+.mag-scrollgallery__slide {
+  position: absolute;
+  inset: 1rem;           /* same as the padding on the sticky wrapper */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #e8e8e8;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+/* Active slide — fades in */
+.mag-scrollgallery__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Image inside each slide */
+.mag-scrollgallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* ── Scroll indicator ─────────────────────────────────────────── */
+.mag-scroll-indicator {
+  position: absolute;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .mag-scroll-indicator {
+    bottom: 2rem;
+    right: 2rem;
+  }
+}
+
+.mag-scroll-indicator__mouse {
+  width: 1.5rem;
+  height: 2.25rem;
+  border: 2px solid rgba(30, 30, 30, 0.6);
+  border-radius: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 0.3rem;
+}
+
+@keyframes mag-scroll-dot {
+  0%   { opacity: 1; transform: translateY(0); }
+  80%  { opacity: 0; transform: translateY(0.5rem); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+.mag-scroll-indicator__dot {
+  width: 0.25rem;
+  height: 0.25rem;
+  background-color: rgba(30, 30, 30, 0.7);
+  border-radius: 50%;
+  animation: mag-scroll-dot 1.6s ease-in-out infinite;
+}
+
+.mag-scroll-indicator__arrow {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid rgba(30, 30, 30, 0.6);
+  border-bottom: 2px solid rgba(30, 30, 30, 0.6);
+  transform: rotate(45deg);
+  margin-top: 0.1rem;
+}
+
+/* ================================================================
+   2-COLUMN IMAGE GRID SECTIONS
+   ================================================================ */
+.mag-grid-section {
+  background-color: var(--bee-bg);
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px)  { .mag-grid-section { padding: 1rem; } }
+@media (min-width: 1024px) { .mag-grid-section { padding: 1.25rem; } }
+
+.mag-grid-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px)  { .mag-grid-row { gap: 1rem; } }
+@media (min-width: 1024px) { .mag-grid-row { gap: 1.25rem; } }
+
+.mag-grid-row__col {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.mag-grid-row__img {
+  width: 100%;
+  height: clamp(18vh, 30vw, 55vh);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ================================================================
+   MORE GOOD STUFF SECTION
+   ================================================================ */
+.mgf-section {
+  background-color: var(--bee-bg);
+  padding: 1rem 1.5rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .mgf-section {
+    padding: 2rem 6rem 4rem;
+  }
+}
+
+.mgf-section__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mgf-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-header {
+    margin-bottom: 3rem;
+  }
+}
+
+.mgf-header__label {
+  font-size: clamp(1rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  padding: 1.5rem 0 0.5rem;
+  font-family: var(--font-regular);
+}
+
+.mgf-header__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.mgf-header__title {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mgf-browse-btn {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 400;
+  color: #0d0d0d;
+  background-color: #f5c518;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  align-self: center;
+  transition: opacity 0.2s;
+}
+
+.mgf-browse-btn:hover {
+  opacity: 0.85;
+}
+
+.mgf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mgf-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.mgf-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+
+.mgf-card__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.mgf-card__overlay {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.7s;
+}
+
+.mgf-card__overlay:hover {
+  background-color: rgba(100, 100, 100, 0.4);
+}
+
+@media (min-width: 640px) {
+  .mgf-card__overlay {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.mgf-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.mgf-card__tag {
+  font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-regular);
+}
+
+.mgf-card__arrow-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mgf-card__arrow-icon {
+  width: clamp(1.25rem, 2.5vw, 2rem);
+  height: clamp(1.25rem, 2.5vw, 2rem);
+  display: block;
+  transition: filter 0.3s;
+}
+
+.mgf-card__arrow-btn:hover .mgf-card__arrow-icon {
+  filter: brightness(1.1) sepia(1) saturate(2) hue-rotate(60deg);
+}
+
+.mgf-card__meta {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: rgba(240, 240, 240, 0.8);
+  font-family: var(--font-regular);
+}

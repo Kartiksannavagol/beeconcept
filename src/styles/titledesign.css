@@ -1,0 +1,490 @@
+/* ================================================================
+   titledesign.css — BeeConcept Title Design page styles
+   ================================================================ */
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bee-bg:  #0d0d0d;
+  --bee-txt: #f0f0f0;
+  --font-regular: "Poppins", sans-serif;
+}
+
+/* ── ROOT WRAPPER ───────────────────────────────────────────── */
+.td-root {
+  background-color: var(--bee-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── BASE PAGE ──────────────────────────────────────────────── */
+.td-page {
+  background-color: var(--bee-bg);
+  color: var(--bee-txt);
+  font-family: var(--font-regular);
+  /* clip instead of hidden — hidden breaks position:sticky on descendants */
+  overflow-x: clip;
+  flex-grow: 1;
+}
+
+/* ================================================================
+   SECTION 1: HERO — video left / text right
+   ================================================================ */
+.td-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-top: 80px;
+  min-height: 80vh;
+}
+
+@media (min-width: 768px) {
+  .td-hero {
+    flex-direction: row;
+  }
+}
+
+/* Left: video panel */
+.td-hero__media {
+  width: 100%;
+  min-height: 40vh;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #080808;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .td-hero__media {
+    width: 55%;
+    min-height: unset;
+  }
+}
+
+.td-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Right: text */
+.td-hero__content {
+  width: 100%;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bee-bg);
+}
+
+@media (min-width: 768px) {
+  .td-hero__content { width: 45%; padding: 3rem; }
+}
+
+@media (min-width: 1024px) {
+  .td-hero__content { padding: 3rem 4rem; }
+}
+
+@media (min-width: 1280px) {
+  .td-hero__content { padding: 3rem 5rem; }
+}
+
+.td-hero__title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+  color: var(--bee-txt);
+}
+
+.td-hero__desc {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--bee-txt);
+  margin: 0 0 1.25rem;
+}
+
+.td-hero__scope {
+  margin-top: 0.25rem;
+}
+
+.td-hero__scope-title {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 700;
+  color: var(--bee-txt);
+  margin: 0 0 0.35rem;
+}
+
+.td-hero__scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--bee-txt);
+}
+
+/* ================================================================
+   FULL-WIDTH MOCKUP SECTIONS
+   Padded frame with dark bg. Image covers its area fully.
+   ================================================================ */
+.td-fullmockup {
+  position: relative;
+  width: 100%;
+  background-color: var(--bee-bg);
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px)  { .td-fullmockup { padding: 1rem; } }
+@media (min-width: 1024px) { .td-fullmockup { padding: 1.25rem; } }
+
+.td-fullmockup__img {
+  width: 100%;
+  height: clamp(35vh, 50vw, 85vh);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ── Scroll indicator ─────────────────────────────────────────── */
+.td-scroll-indicator {
+  position: absolute;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .td-scroll-indicator {
+    bottom: 2rem;
+    right: 2rem;
+  }
+}
+
+.td-scroll-indicator__mouse {
+  width: 1.5rem;
+  height: 2.25rem;
+  border: 2px solid rgba(240, 240, 240, 0.75);
+  border-radius: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 0.3rem;
+}
+
+@keyframes td-scroll-dot {
+  0%   { opacity: 1; transform: translateY(0); }
+  80%  { opacity: 0; transform: translateY(0.5rem); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+.td-scroll-indicator__dot {
+  width: 0.25rem;
+  height: 0.25rem;
+  background-color: rgba(240, 240, 240, 0.9);
+  border-radius: 50%;
+  animation: td-scroll-dot 1.6s ease-in-out infinite;
+}
+
+.td-scroll-indicator__arrow {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid rgba(240, 240, 240, 0.75);
+  border-bottom: 2px solid rgba(240, 240, 240, 0.75);
+  transform: rotate(45deg);
+  margin-top: 0.1rem;
+}
+
+/* ================================================================
+   STANDARD 2-COLUMN IMAGE GRID
+   Both columns equal width, equal-height images.
+   ================================================================ */
+.td-grid-section {
+  background-color: var(--bee-bg);
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px)  { .td-grid-section { padding: 1rem; } }
+@media (min-width: 1024px) { .td-grid-section { padding: 1.25rem; } }
+
+.td-grid-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px)  { .td-grid-row { gap: 1rem; } }
+@media (min-width: 1024px) { .td-grid-row { gap: 1.25rem; } }
+
+.td-grid-row__col {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.td-grid-row__img {
+  width: 100%;
+  height: clamp(18vh, 30vw, 55vh);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ================================================================
+   ASYMMETRIC GRID (Section 3)
+   LEFT  column — 1 tall image that spans the entire section height
+   RIGHT column — 2 images stacked vertically with a gap
+
+   Structure:
+     .td-grid-section--asym
+       .td-grid-row--asym          (fixed height, stretch children)
+         .td-grid-row__col--tall   (left: 1 image fills height)
+         .td-grid-row__col--stacked (right: flex-col, 2 equal images)
+   ================================================================ */
+
+/* Override section padding gap for the row */
+.td-grid-section--asym .td-grid-row--asym {
+  height: clamp(40vh, 55vw, 75vh);
+  align-items: stretch;
+}
+
+/* Left column — single tall image */
+.td-grid-row__col--tall {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Left image fills full height of the row */
+.td-grid-row__col--tall .td-grid-row__img--fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Right column — two images stacked */
+.td-grid-row__col--stacked {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+  min-width: 0;
+}
+
+@media (min-width: 640px)  { .td-grid-row__col--stacked { gap: 1rem; } }
+@media (min-width: 1024px) { .td-grid-row__col--stacked { gap: 1.25rem; } }
+
+/* Each stacked image gets half the available height */
+.td-grid-row__col--stacked .td-grid-row__img--fill {
+  flex: 1;
+  width: 100%;
+  min-height: 0;     /* allow flex to shrink below content size */
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Mobile: stack all 3 images vertically */
+@media (max-width: 640px) {
+  .td-grid-row--asym {
+    flex-direction: column;
+    height: auto !important;
+  }
+
+  .td-grid-row__col--tall .td-grid-row__img--fill {
+    height: clamp(22vh, 50vw, 40vh);
+  }
+
+  .td-grid-row__col--stacked {
+    flex-direction: column;
+  }
+
+  .td-grid-row__col--stacked .td-grid-row__img--fill {
+    flex: none;
+    height: clamp(18vh, 40vw, 35vh);
+  }
+}
+
+/* ================================================================
+   MORE GOOD STUFF SECTION
+   ================================================================ */
+.mgf-section {
+  background-color: var(--bee-bg);
+  padding: 1rem 1.5rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .mgf-section {
+    padding: 2rem 6rem 4rem;
+  }
+}
+
+.mgf-section__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mgf-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-header {
+    margin-bottom: 3rem;
+  }
+}
+
+.mgf-header__label {
+  font-size: clamp(1rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  padding: 1.5rem 0 0.5rem;
+  font-family: var(--font-regular);
+}
+
+.mgf-header__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.mgf-header__title {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mgf-browse-btn {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 400;
+  color: #0d0d0d;
+  background-color: #f5c518;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  align-self: center;
+  transition: opacity 0.2s;
+}
+
+.mgf-browse-btn:hover {
+  opacity: 0.85;
+}
+
+.mgf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mgf-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.mgf-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+
+.mgf-card__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.mgf-card__overlay {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.7s;
+}
+
+.mgf-card__overlay:hover {
+  background-color: rgba(100, 100, 100, 0.4);
+}
+
+@media (min-width: 640px) {
+  .mgf-card__overlay {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.mgf-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.mgf-card__tag {
+  font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-regular);
+}
+
+.mgf-card__arrow-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mgf-card__arrow-icon {
+  width: clamp(1.25rem, 2.5vw, 2rem);
+  height: clamp(1.25rem, 2.5vw, 2rem);
+  display: block;
+  transition: filter 0.3s;
+}
+
+.mgf-card__arrow-btn:hover .mgf-card__arrow-icon {
+  filter: brightness(1.1) sepia(1) saturate(2) hue-rotate(60deg);
+}
+
+.mgf-card__meta {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: rgba(240, 240, 240, 0.8);
+  font-family: var(--font-regular);
+}

@@ -1,22 +1,28 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const FILTERS = ['All Work', 'Branding', 'Package', '3D Renders', 'Ui/Ux', 'Web Design'];
 
 const WORKS = [
-  { id: 1, title: 'Sterkros',      year: '2022', categories: ['Branding','3D Renders','Animation','Package'], videoPath: '/assets/1-6VgHGL0U.mp4',         PagePath: '/sterkros' },
-  { id: 2, title: 'Kalpa',         year: '2022', categories: ['Branding','3D Renders','Animation','Package'], videoPath: '/assets/1-D3jkv_mG.mp4',         PagePath: '/kalpa'    },
-  { id: 3, title: 'Logo Designs',  year: '2022', categories: ['Branding'],                                    videoPath: '/assets/1-BvQ5gUh-.mp4',         PagePath: '/logo'     },
-  { id: 4, title: 'Package design',year: '2023', categories: ['3D Renders','Animation','Package'],            videoPath: '/assets/1-OXpAWiZu.mp4',         PagePath: '/package'  },
-  { id: 5, title: '3D',            year: '2023', categories: ['3D Renders','Animation'],                      videoPath: '/assets/h3d-C_AVKx8c.mp4',       PagePath: '/3d'       },
-  { id: 6, title: 'Website Design',year: '2023', categories: ['Web Design','Interface','Ui/Ux'],              videoPath: '/assets/case06-C3hHcCoS.mp4',    PagePath: '/website'  },
-  { id: 7, title: 'UI/UX Projects',year: '2023', categories: ['Ui/Ux'],                                       videoPath: '/assets/01-W49LDOUJ.mp4',        PagePath: '/uiux'     },
-  { id: 8, title: 'Magazines',     year: '2023', categories: ['Magazine','Cover Page','Layout'],              videoPath: '/assets/case08-B0n0VsS3.mp4',    PagePath: '/magazine' },
-  { id: 9, title: 'Title Design',  year: '2023', categories: ['Title Design'],                                videoPath: '/assets/htitle-S7xOcvJ7.mp4',    PagePath: '/titledesign' },
+  { id: 1, title: 'Sterkros',       year: '2022', categories: ['Branding','3D Renders','Animation','Package'], videoPath: '/assets/1-6VgHGL0U.mp4',          PagePath: '/sterkros'    },
+  { id: 2, title: 'Kalpa',          year: '2022', categories: ['Branding','3D Renders','Animation','Package'], videoPath: '/assets/1-D3jkv_mG.mp4',          PagePath: '/Kalpa'       },
+  { id: 3, title: 'Logo Designs',   year: '2022', categories: ['Branding'],                                    videoPath: '/assets/1-BvQ5gUh-.mp4',          PagePath: '/logo'        },
+  { id: 4, title: 'Package design', year: '2023', categories: ['3D Renders','Animation','Package'],            videoPath: '/assets/1-OXpAWiZu.mp4',          PagePath: '/package'     },
+  { id: 5, title: '3D', year: '2023', categories: ['3D Renders','Animation'], videoPath: '/assets/h3d-C_AVKx8c.mp4', PagePath: '/3d' },
+  { id: 6, title: 'Website Design', year: '2023', categories: ['Web Design','Interface','Ui/Ux'],              videoPath: '/assets/work6.mp4',  PagePath: '/Website'     },
+  { id: 7, title: 'UI/UX Projects', year: '2023', categories: ['Ui/Ux'],                                       videoPath: '/assets/01-W49LDOUJ.mp4',         PagePath: '/uiux'        },
+  { id: 8, title: 'Magazines',      year: '2023', categories: ['Magazine','Cover Page','Layout'],              videoPath: '/assets/work8.mp4',  PagePath: '/magazine'    },
+  { id: 9, title: 'Title Design',   year: '2023', categories: ['Title Design'],                                videoPath: '/assets/htitle-S7xOcvJ7.mp4',     PagePath: '/titledesign' },
 ];
 
-function WorkCard({ year, title, categories, videoPath }) {
+function WorkCard({ year, title, categories, videoPath, PagePath }) {
+  const navigate = useNavigate();
+
   return (
-    <div className="relative w-full">
+    <div
+      className="relative w-full cursor-pointer"
+      onClick={() => navigate(PagePath)}
+    >
       <div className="relative w-full rounded-2xl overflow-hidden">
         <video
           className="w-full aspect-video object-cover cursor-pointer"

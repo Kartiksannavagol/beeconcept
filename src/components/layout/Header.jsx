@@ -37,22 +37,44 @@ export default function Header({ isLoading = false }) {
   }, []);
 
   const handleNavClick = (e, path) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    if (path.includes('#')) {
-      const [route, hash] = path.split('#');
-      if (pathname !== route && route) {
-        navigate(route);
-        setTimeout(() => {
-          document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
-        }, 400);
-      } else {
-        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
+  e.preventDefault();
+  setMobileOpen(false);
+
+  // HASH SECTION LINKS
+  if (path.includes('#')) {
+
+    const [route, hash] = path.split('#');
+
+    // From another page
+    if (pathname !== route && route) {
+
       navigate(path);
+
+    } else {
+
+      // Same page scroll
+      document.getElementById(hash)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+
     }
-  };
+
+  } else {
+
+    // NORMAL PAGES
+    navigate(path);
+
+    // Scroll to top after page change
+    setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth',
+      });
+    }, 100);
+
+  }
+};
 
   return (
     <nav

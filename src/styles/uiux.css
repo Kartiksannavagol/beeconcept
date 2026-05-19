@@ -1,0 +1,1000 @@
+/* ================================================================
+   uiux.css — BeeConcept UI/UX page styles
+   ================================================================ */
+
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --bee-bg:  #0d0d0d;
+  --bee-txt: #f0f0f0;
+  --font-regular: "Poppins", sans-serif;
+}
+
+/* ── ROOT WRAPPER ───────────────────────────────────────────── */
+.uiux-root {
+  background-color: var(--bee-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 80px;
+}
+
+/* ── BASE PAGE ──────────────────────────────────────────────── */
+.uiux-page {
+  background-color: var(--bee-bg);
+  color: var(--bee-txt);
+  font-family: var(--font-regular);
+  /* overflow-x: clip instead of hidden — "hidden" creates a scroll container
+     which breaks position:sticky on all descendants. "clip" prevents the
+     horizontal bleed without creating a scroll context. */
+  overflow-x: clip;
+  flex-grow: 1;
+}
+
+/* ================================================================
+   SECTION 1: HERO
+   ================================================================ */
+.uiux-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .uiux-hero {
+    flex-direction: row;
+    min-height: 60vh;
+  }
+}
+
+.uiux-hero__media {
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .uiux-hero__media {
+    width: 55%;
+  }
+}
+
+.uiux-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.uiux-hero__content {
+  width: 100%;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bee-bg);
+}
+
+@media (min-width: 768px) {
+  .uiux-hero__content {
+    width: 45%;
+    padding: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .uiux-hero__content {
+    padding: 3rem 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .uiux-hero__content {
+    padding: 3rem 5rem;
+  }
+}
+
+.uiux-hero__title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+  color: var(--bee-txt);
+}
+
+.uiux-hero__desc {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--bee-txt);
+  margin: 0 0 1.25rem;
+}
+
+.uiux-hero__scope {
+  margin-top: 0.25rem;
+}
+
+.uiux-hero__scope-title {
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 700;
+  color: var(--bee-txt);
+  margin: 0 0 0.35rem;
+}
+
+.uiux-hero__scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--bee-txt);
+}
+
+/* ================================================================
+   FULL-WIDTH MOCKUP SECTION
+   ================================================================ */
+.uiux-fullmockup {
+  position: relative;
+  width: 100%;
+  background-color: var(--bee-bg);
+  padding: 2cm 2cm 1cm 0;
+  box-sizing: border-box;
+}
+
+.uiux-fullmockup__img {
+  width: 100%;
+  height: clamp(35vh, 50vw, 85vh);
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* ================================================================
+   GRID SECTIONS — single or multi column
+   ================================================================ */
+.uiux-grid-section {
+  background-color: var(--bee-bg);
+  padding: 0.75rem;
+}
+
+.uiux-grid-section--flush {
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .uiux-grid-section {
+    padding: 1rem;
+  }
+
+  .uiux-grid-section--flush {
+    padding: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .uiux-grid-section {
+    padding: 1.25rem;
+  }
+
+  .uiux-grid-section--flush {
+    padding: 0;
+  }
+}
+
+.uiux-grid-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.uiux-grid-section--flush .uiux-grid-row {
+  gap: 0;
+}
+
+@media (min-width: 640px) {
+  .uiux-grid-row {
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .uiux-grid-row {
+    gap: 1.25rem;
+  }
+}
+
+.uiux-grid-row__col {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.uiux-grid-row__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.uiux-grid-row__img--wide {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* ================================================================
+   DESCRIPTION TEXT SECTION
+   ================================================================ */
+.uiux-desc-section {
+  background-color: var(--bee-bg);
+}
+
+.uiux-desc-section__text {
+  background-color: #111;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .uiux-desc-section__text {
+    padding: 3rem 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .uiux-desc-section__text {
+    padding: 3rem 6rem;
+  }
+}
+
+.uiux-desc-section__text p {
+  font-size: clamp(0.9rem, 1.4vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--bee-txt);
+  margin: 0;
+  max-width: 900px;
+}
+
+.uiux-desc-section__img-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.uiux-desc-section__img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 16 / 9;
+}
+
+/* ================================================================
+   TEXT SECTIONS — Our Task, Challenge, Define, Typeface, Color
+   ================================================================ */
+.uiux-text-section {
+  width: 100%;
+  background-color: var(--bee-bg);
+}
+
+.uiux-text-section__inner {
+  max-width: 1700px;
+  padding: 0.8rem 5rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .uiux-text-section__inner {
+    padding: 1rem 5rem 5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .uiux-text-section__inner {
+    padding: 1.2rem 5rem 6rem;
+  }
+}
+
+.uiux-text-section__heading {
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 600;
+  color: var(--bee-txt);
+  margin: 0 0 1rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.uiux-text-section__label {
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0 0 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.uiux-text-section__body {
+  font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 2rem;
+  max-width: 1600px;
+  letter-spacing: -0.01em;
+}
+
+.uiux-text-section__body--deliver {
+  max-width: 700px;
+}
+
+.uiux-text-section__body:last-child {
+  margin-bottom: 0;
+}
+
+/* Typeface-specific */
+.uiux-text-section__font-name {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  color: var(--bee-txt);
+  margin: 0 0 1rem;
+  line-height: 1;
+}
+
+.uiux-text-section__font-subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.7rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  margin: 0 0 1.5rem;
+  line-height: 1.3;
+}
+
+.uiux-text-section__font-block {
+  margin-bottom: 1.25rem;
+}
+
+.uiux-text-section__font-point-title {
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 700;
+  color: var(--bee-txt);
+  margin: 0 0 0.35rem;
+}
+
+.uiux-text-section__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ================================================================
+   FONT WEIGHTS SECTION
+   ================================================================ */
+.uiux-font-weights {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.uiux-font-weights__sample {
+  font-size: clamp(4rem, 10vw, 8rem);
+  color: var(--bee-txt);
+  line-height: 1;
+}
+
+.uiux-font-weights__sample--bold    { font-weight: 700; }
+.uiux-font-weights__sample--regular { font-weight: 400; }
+.uiux-font-weights__sample--light   { font-weight: 300; }
+
+.uiux-font-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.uiux-font-table__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(0.75rem, 1.2vw, 0.9375rem);
+  color: var(--bee-txt);
+}
+
+.uiux-font-table__row--spaced {
+  margin-top: 1.5rem;
+}
+
+.uiux-font-table__label {
+  width: 4.5rem;
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: rgba(240, 240, 240, 0.7);
+}
+
+.uiux-font-table__bar {
+  width: 3px;
+  height: 1.1em;
+  background-color: #fff;
+  flex-shrink: 0;
+}
+
+.uiux-font-table__text {
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uiux-font-table__text--bold   { font-weight: 700; }
+.uiux-font-table__text--medium { font-weight: 500; }
+.uiux-font-table__text--light  { font-weight: 300; }
+
+.uiux-font-table__dots {
+  flex: 1;
+  letter-spacing: 0.15em;
+  color: rgba(240, 240, 240, 0.3);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.uiux-font-table__weight {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  color: rgba(240, 240, 240, 0.7);
+}
+
+/* ================================================================
+   WIREFRAME / LIGHT-BG SECTIONS
+   ================================================================ */
+.uiux-wireframe-section {
+  width: 100%;
+  background-color: #f9f9f9;
+}
+
+.uiux-wireframe-section__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: center top;
+  aspect-ratio: auto;
+}
+
+/* ================================================================
+   SPLIT SECTION — red-orange left / phone right
+   ================================================================ */
+.uiux-split-section {
+  width: 100%;
+  display: flex;
+  margin-top: 2cm;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.uiux-split-section__left,
+.uiux-split-section__right {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.uiux-split-section__left {
+  background: linear-gradient(135deg, #d81f2a 0%, #e28b3f 100%);
+}
+
+.uiux-split-section__right {
+  background: #d9d9d9;
+}
+
+.uiux-split-section__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .uiux-split-section {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .uiux-split-section__left,
+  .uiux-split-section__right {
+    width: 100%;
+    height: 50vh;
+  }
+}
+
+/* ================================================================
+   ICONOGRAPHY SECTION
+   ================================================================ */
+.uiux-iconography-section {
+  width: 100%;
+  background-color: #f3f3f3;
+  overflow: hidden;
+}
+
+.uiux-iconography-section__inner {
+  width: 100%;
+  padding: 0;
+}
+
+.uiux-iconography-section__img {
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  margin: 0;
+}
+
+/* ================================================================
+   SECTION 18: SHOWCASE
+   Matches the inspected structure from beeconcept.in/uiux exactly:
+
+   .uiux-showcase              — outer section, red bg, position:relative
+     .uiux-showcase__inner     — container (relative, z-10, mx-auto px-4)
+       .uiux-showcase__grid    — grid-cols-2 gap-12, scrolls normally
+         .uiux-showcase__item  — aspect-square flex-col items-center cell
+           img                 — w-1/2 rounded-xl screenshot
+       .uiux-showcase__hand-wrap — sticky bottom-0, -mt-36 (lg: -mt-80)
+         img                   — the hand gif, height responsive
+
+   The hand stays PINNED TO THE BOTTOM of the viewport while the grid
+   rows scroll past above it. Once the section ends the hand scrolls away.
+   IMPORTANT: no overflow:hidden anywhere in this chain — it breaks sticky.
+   ================================================================ */
+
+/* Outer section — red background, no overflow clip */
+.uiux-showcase {
+  position: relative;
+  width: 100%;
+  background-color: #c81922;
+}
+
+/* Inner container — mx-auto px-4 */
+.uiux-showcase__inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* 2-column grid of app screenshots — grid grid-cols-2 gap-12 */
+.uiux-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  padding-top: 3rem;
+}
+
+/* Each cell — aspect-square, flex-col items-center */
+.uiux-showcase__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Screenshot inside each cell — w-1/2 rounded-xl */
+.uiux-showcase__img {
+  width: 50%;
+  border-radius: 0.75rem;
+  display: block;
+  object-fit: contain;
+}
+
+/* Hand wrapper — sticky bottom-0, pulled up with negative margin so it
+   overlaps the last grid row. Stays pinned at viewport bottom while scrolling. */
+.uiux-showcase__hand-wrap {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  margin-top: -9rem;      /* -mt-36 on mobile */
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .uiux-showcase__hand-wrap {
+    margin-top: -20rem;   /* lg:-mt-80 */
+  }
+}
+
+/* Hand image — h-[37vh] → sm:45vh → md:60vh → lg:70vh → xl:80vh */
+.uiux-showcase__hand {
+  height: 37vh;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .uiux-showcase__hand  { height: 45vh; }
+  .uiux-showcase__grid  { gap: 2rem; }
+}
+
+@media (min-width: 768px) {
+  .uiux-showcase__hand  { height: 60vh; }
+  .uiux-showcase__grid  { gap: 3rem; }
+}
+
+@media (min-width: 1024px) {
+  .uiux-showcase__hand  { height: 70vh; }
+}
+
+@media (min-width: 1280px) {
+  .uiux-showcase__hand  { height: 80vh; }
+}
+
+@media (max-width: 480px) {
+  .uiux-showcase__grid {
+    gap: 1rem;
+    padding-top: 1.5rem;
+  }
+}
+
+/* ================================================================
+   SECTION 17: DELIVER — text block only
+   ================================================================ */
+.uiux-deliver-section {
+  background-color: var(--bee-bg);
+  width: 100%;
+}
+
+.uiux-deliver-section__text {
+  padding: 3rem 1.5rem 2.5rem;
+  max-width: 560px;
+}
+
+@media (min-width: 768px) {
+  .uiux-deliver-section__text {
+    padding: 4rem 5rem 3rem;
+  }
+}
+
+.uiux-deliver-section__label {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  margin: 0 0 1rem;
+  line-height: 1.1;
+}
+
+.uiux-deliver-section__label strong {
+  font-weight: 700;
+}
+
+.uiux-deliver-section__body {
+  font-size: clamp(0.875rem, 1.3vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--bee-txt);
+  margin: 0;
+}
+
+/* ================================================================
+   SECTION 18: STICKY GALLERY
+   Red background. 2-col grid of app screens scrolls.
+   Hand image is sticky at bottom — stays in place while grid scrolls.
+   Matches the inspected structure:
+     .sticky-wrapper > [grid of items] + [sticky.bottom-0 hand]
+   ================================================================ */
+.uiux-sticky-section {
+  position: relative;
+  width: 100%;
+  background-color: #c81922;
+  /* Do NOT set overflow:hidden here — it breaks position:sticky on the hand */
+}
+
+/* Container — mx-auto px-4 equivalent */
+.uiux-sticky-section__inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* The "stick-id relative" wrapper — must be position:relative so sticky child
+   stops when the wrapper ends */
+.uiux-sticky-section__wrapper {
+  position: relative;
+}
+
+/* 2-column grid — grid grid-cols-2 gap-12 */
+.uiux-sticky-section__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  padding-top: 3rem;
+}
+
+@media (max-width: 640px) {
+  .uiux-sticky-section__grid {
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+}
+
+/* Each cell — flex flex-col items-center relative aspect-square rounded-lg */
+.uiux-sticky-section__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Phone screenshot inside each cell — w-1/2 rounded-xl */
+.uiux-sticky-section__img {
+  width: 50%;
+  border-radius: 0.75rem;
+  display: block;
+  object-fit: contain;
+}
+
+/* Sticky hand wrapper — sticky bottom-0 flex justify-center -mt-36 lg:-mt-80
+   Negative margin pulls it up to overlap the last grid row.
+   position:sticky + bottom:0 keeps it pinned while the grid scrolls above. */
+.uiux-sticky-section__hand-wrap {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  margin-top: -9rem;    /* -mt-36 */
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .uiux-sticky-section__hand-wrap {
+    margin-top: -20rem;  /* lg:-mt-80 */
+  }
+}
+
+/* Hand image — h-[37vh] sm:h-[45vh] md:h-[60vh] lg:h-[70vh] xl:h-[80vh] */
+.uiux-sticky-section__hand {
+  height: 37vh;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .uiux-sticky-section__hand {
+    height: 45vh;
+  }
+}
+
+@media (min-width: 768px) {
+  .uiux-sticky-section__hand {
+    height: 60vh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .uiux-sticky-section__hand {
+    height: 70vh;
+  }
+}
+
+@media (min-width: 1280px) {
+  .uiux-sticky-section__hand {
+    height: 80vh;
+  }
+}
+
+/* ================================================================
+   SECTION 22: THANKS
+   ================================================================ */
+.uiux-thanks-section {
+  background-color: var(--bee-bg);
+  text-align: center;
+  padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+}
+
+.uiux-thanks-section__title {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  color: var(--bee-txt);
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.uiux-thanks-section__subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  margin: 0;
+}
+
+/* ================================================================
+   MORE GOOD STUFF SECTION
+   ================================================================ */
+.mgf-section {
+  background-color: var(--bee-bg);
+  padding: 1rem 1.5rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .mgf-section {
+    padding: 2rem 6rem 4rem;
+  }
+}
+
+.mgf-section__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.mgf-header {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-header {
+    margin-bottom: 3rem;
+  }
+}
+
+.mgf-header__label {
+  font-size: clamp(1rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: var(--bee-txt);
+  padding: 1.5rem 0 0.5rem;
+  font-family: var(--font-regular);
+}
+
+.mgf-header__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.mgf-header__title {
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 500;
+  color: var(--bee-txt);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mgf-browse-btn {
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 400;
+  color: #0d0d0d;
+  background-color: #f5c518;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 2rem;
+  white-space: nowrap;
+  align-self: center;
+  transition: opacity 0.2s;
+}
+
+.mgf-browse-btn:hover {
+  opacity: 0.85;
+}
+
+.mgf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .mgf-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mgf-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.mgf-card__media {
+  position: relative;
+  width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+}
+
+.mgf-card__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.mgf-card__overlay {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.7s;
+}
+
+.mgf-card__overlay:hover {
+  background-color: rgba(100, 100, 100, 0.4);
+}
+
+@media (min-width: 640px) {
+  .mgf-card__overlay {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+.mgf-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.mgf-card__tag {
+  font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-regular);
+}
+
+.mgf-card__arrow-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mgf-card__arrow-icon {
+  width: clamp(1.25rem, 2.5vw, 2rem);
+  height: clamp(1.25rem, 2.5vw, 2rem);
+  display: block;
+  transition: filter 0.3s;
+}
+
+.mgf-card__arrow-btn:hover .mgf-card__arrow-icon {
+  filter: brightness(1.1) sepia(1) saturate(2) hue-rotate(60deg);
+}
+
+.mgf-card__meta {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+  font-weight: 400;
+  color: rgba(240, 240, 240, 0.8);
+  font-family: var(--font-regular);
+}
